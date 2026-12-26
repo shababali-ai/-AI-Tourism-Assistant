@@ -1,3 +1,15 @@
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import streamlit as st
+from src.rag import answer_with_rag
+from src.itinerary import generate_itinerary
+from src.weather_api import get_weather
+from src.maps_api import search_places
 import streamlit as st
 from src.rag import answer_with_rag
 from src.itinerary import generate_itinerary
